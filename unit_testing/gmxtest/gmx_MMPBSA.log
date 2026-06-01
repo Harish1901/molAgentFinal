@@ -1,0 +1,80 @@
+[INFO   ] Starting gmx_MMPBSA v1.5.0.3
+[DEBUG  ] WDIR          : /Users/hanandan/Projects/Molecular research/molAgent_wrk/unit_testing/gmxtest
+[DEBUG  ] AMBERHOME     : /Users/hanandan/miniconda3/envs/mol-agent
+[DEBUG  ] PYTHON EXE    : /Users/hanandan/miniconda3/envs/mol-agent/bin/python
+[DEBUG  ] PYTHON VERSION: 3.11.11 | packaged by conda-forge | (main, Mar  3 2025, 20:44:07) [Clang 18.1.8 ]
+[DEBUG  ] MPI           : /opt/homebrew/bin/mpirun
+[DEBUG  ] ParmEd        : 4.3.1
+[DEBUG  ] OS PLATFORM   : macOS-26.4.1-arm64-arm-64bit
+[DEBUG  ] OS SYSTEM     : Darwin
+[DEBUG  ] OS VERSION    : Darwin Kernel Version 25.4.0: Thu Mar 19 19:33:43 PDT 2026; root:xnu-12377.101.15~1/RELEASE_ARM64_T8142
+[DEBUG  ] OS PROCESSOR  : arm
+
+[INFO   ] Command-line
+  gmx_MMPBSA -O -i mmpbsa.in -cs md_0_10.tpr -ci index.ndx -cg 0 2 -ct md_0_10.xtc -o TEST_RESULTS.dat
+
+[DEBUG  ] |Input file:
+[DEBUG  ] |--------------------------------------------------------------
+[DEBUG  ] |&general
+[DEBUG  ] |  startframe=1, endframe=5, interval=1,
+[DEBUG  ] |/
+[DEBUG  ] |&pb
+[DEBUG  ] |  istrng=0.150,
+[DEBUG  ] |/
+[DEBUG  ] |--------------------------------------------------------------
+[DEBUG  ] 
+[INFO   ] Checking external programs...
+[INFO   ] cpptraj found! Using /Users/hanandan/miniconda3/envs/mol-agent/bin/cpptraj
+[INFO   ] tleap found! Using /Users/hanandan/miniconda3/envs/mol-agent/bin/tleap
+[INFO   ] parmchk2 found! Using /Users/hanandan/miniconda3/envs/mol-agent/bin/parmchk2
+[INFO   ] sander found! Using /Users/hanandan/miniconda3/envs/mol-agent/bin/sander
+[INFO   ] Using GROMACS version > 5.x.x!
+[INFO   ] gmx found! Using /Users/hanandan/miniconda3/envs/mol-agent/bin.ARM_NEON_ASIMD/gmx
+[INFO   ] Checking external programs...Done.
+
+[INFO   ] Building AMBER topologies from GROMACS files...
+[INFO   ] Get PDB files from GROMACS structures files...
+[INFO   ] Making gmx_MMPBSA index for complex...
+[DEBUG  ] Running command: echo name 0 GMXMMPBSA_REC\n name 2 GMXMMPBSA_LIG\n  0 | 2\n q\n | /Users/hanandan/miniconda3/envs/mol-agent/bin.ARM_NEON_ASIMD/gmx make_ndx -n index.ndx -o _GMXMMPBSA_COM_index.ndx
+[DEBUG  ]                :-) GROMACS - gmx make_ndx, 2025.4-conda_forge (-:
+[DEBUG  ] 
+[DEBUG  ] Executable:   /Users/hanandan/miniconda3/envs/mol-agent/bin.ARM_NEON_ASIMD/gmx
+[DEBUG  ] Data prefix:  /Users/hanandan/miniconda3/envs/mol-agent
+[DEBUG  ] Working dir:  /Users/hanandan/Projects/Molecular research/molAgent_wrk/unit_testing/gmxtest
+[DEBUG  ] Command line:
+[DEBUG  ]   gmx make_ndx -n index.ndx -o _GMXMMPBSA_COM_index.ndx
+[DEBUG  ] 
+[DEBUG  ] 
+[DEBUG  ] GROMACS reminds you: "Scientists think they are born with logic; God forbid they should study this discipline with a history of more than two and a half millennia." (Roald Hoffmann)
+[DEBUG  ] 
+[DEBUG  ] Going to read 1 old index file(s)
+[DEBUG  ] Deducing 6049 atoms in the system from indices in the index file
+[DEBUG  ] 
+[DEBUG  ]   0 System              :  6049 atoms
+[DEBUG  ]   1 Other               :   100 atoms
+[DEBUG  ]   2 UNL                 :   100 atoms
+[DEBUG  ]   3 Water               :  5949 atoms
+[DEBUG  ]   4 SOL                 :  5949 atoms
+[DEBUG  ]   5 non-Water           :   100 atoms
+[DEBUG  ] 
+[DEBUG  ]  nr : group      '!': not  'name' nr name   'splitch' nr    Enter: list groups
+[DEBUG  ]  'a': atom       '&': and  'del' nr         'splitres' nr   'l': list residues
+[DEBUG  ]  't': atom type  '|': or   'keep' nr        'splitat' nr    'h': help
+[DEBUG  ]  'r': residue              'res' nr         'chain' char
+[DEBUG  ]  "name": group             'case': case sensitive           'q': save and quit
+[DEBUG  ]  'ri': residue index
+[DEBUG  ] 
+[DEBUG  ] > 
+[DEBUG  ] 
+[DEBUG  ] > 
+[DEBUG  ] 
+[DEBUG  ] > 
+[DEBUG  ] Copied index group 0 'GMXMMPBSA_REC'
+[DEBUG  ] Copied index group 2 'GMXMMPBSA_LIG'
+[DEBUG  ] Merged two groups with OR: 6049 100 -> 6049
+[DEBUG  ] 
+[DEBUG  ] > 
+[INFO   ] Normal Complex: Saving group 0_2 in _GMXMMPBSA_COM_index.ndx file as _GMXMMPBSA_COM.pdb
+[DEBUG  ] Running command: echo GMXMMPBSA_REC_GMXMMPBSA_LIG | /Users/hanandan/miniconda3/envs/mol-agent/bin.ARM_NEON_ASIMD/gmx trjconv -f md_0_10.xtc -s md_0_10.tpr -o _GMXMMPBSA_COM.pdb -n _GMXMMPBSA_COM_index.ndx -dump 0
+[ERROR  ] MMPBSA_Error /Users/hanandan/miniconda3/envs/mol-agent/bin.ARM_NEON_ASIMD/gmx trjconv failed when querying md_0_10.xtc.
+           Check the gmx_MMPBSA.log file to report the problem.

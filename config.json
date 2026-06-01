@@ -1,0 +1,12 @@
+{
+    "architecture_mode": "production", 
+    "notes": "Set 'architecture_mode' to 'production' to enforce strict API key validation and disable mocked dummy numbers across the pipeline.",
+    "pipeline_limits": {
+        "max_concurrent_workers": 4,
+        "total_candidates_per_generation": 10
+    },
+    "llm_preferences": {
+        "primary_model": "claude-opus-4-5",
+        "fallback_model": "claude-3-haiku-20240307"
+    }
+}

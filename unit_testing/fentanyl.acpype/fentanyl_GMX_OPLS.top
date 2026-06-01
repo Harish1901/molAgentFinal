@@ -1,0 +1,19 @@
+; fentanyl_GMX_OPLS.top created by acpype (v: 2023.10.27) on Wed Apr 22 21:15:57 2026
+
+; Include forcefield parameters
+#include "ffoplsaa.itp"
+
+; Include fentanyl_GMX.itp topology
+#include "fentanyl_GMX.itp"
+
+; Ligand position restraints
+#ifdef POSRES_LIG
+#include "posre_fentanyl.itp"
+#endif
+
+[ system ]
+ fentanyl
+
+[ molecules ]
+; Compound        nmols
+ fentanyl         1     

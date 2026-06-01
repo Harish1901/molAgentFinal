@@ -1,0 +1,111 @@
+============================================================================
+| ACPYPE: AnteChamber PYthon Parser interfacE v. 2023.10.27 (c) 2026 AWSdS |
+============================================================================
+DEBUG: CLI: -i fentanyl.pdb -b fentanyl
+DEBUG: Python Version 3.11.11 | packaged by conda-forge | (main, Mar 3 2025, 20:44:07) [Clang 18.1.8 ]
+DEBUG: Max execution time tolerance is 3h
+DEBUG: setResNameCheckCoords done
+WARNING: no charge value given, trying to guess one...
+DEBUG: guessCharge: /Users/hanandan/miniconda3/envs/mol-agent/bin/obabel -ipdb fentanyl.pdb -omol2 -O fentanyl.mol2
+DEBUG: 1 molecule converted
+DEBUG: /Users/hanandan/miniconda3/envs/mol-agent/bin/antechamber -dr no -i /Users/hanandan/Projects/Molecular research/molAgent_wrk/unit_testing/.acpype_tmp_fentanyl/fentanyl.mol2 -fi mol2 -o tmp -fo mol2 -c gas -pf n
+ERROR: guessCharge failed
+ERROR: ++++++++++start_quote+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ERROR: /Users/hanandan/miniconda3/envs/mol-agent/bin/wrapped_progs/antechamber: Fatal Error!
+Unrecognized option (research/molAgent_wrk/unit_testing/.acpype_tmp_fentanyl/fentanyl.mol2).
+Use antechamber -h for command-line syntax.
+ERROR: ++++++++++end_quote+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+==> Trying with net charge = 0 ...
+DEBUG: Net charge drift '0.000000'
+==> ... charge set to 0
+==> ... converting pdb input file to mol2 input file
+DEBUG: /Users/hanandan/miniconda3/envs/mol-agent/bin/obabel -ipdb fentanyl.pdb -omol2 -O fentanyl.mol2
+==> * Babel OK *
+==> Executing Antechamber...
+DEBUG: /Users/hanandan/miniconda3/envs/mol-agent/bin/antechamber -dr no -i fentanyl.mol2 -fi mol2 -o fentanyl_bcc_gaff2.mol2 -fo mol2 -c bcc -nc 0 -m 1 -s 2 -df 2 -at gaff2 -pf n 
+DEBUG: No file left to be removed
+==> * Antechamber OK *
+DEBUG: /Users/hanandan/miniconda3/envs/mol-agent/bin/parmchk2 -i fentanyl_bcc_gaff2.mol2 -f mol2 -o fentanyl_AC.frcmod -s 2
+==> * Parmchk OK *
+DEBUG: No crd or prm files left to be removed
+==> Executing Tleap...
+DEBUG: /Users/hanandan/miniconda3/envs/mol-agent/bin/tleap -f tleap.in
+DEBUG: ++++++++++start_quote+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+DEBUG: Checking 'UNL'....
+Checking parameters for unit 'UNL'.
+Checking for bond parameters.
+Checking for angle parameters.
+Unit is OK.
+DEBUG: ++++++++++end_quote+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+==> * Tleap OK *
+==> Removing temporary files...
+DEBUG: prmtop and inpcrd files loaded
+DEBUG: basename defined = 'fentanyl'
+DEBUG: getCoords done
+DEBUG: getABCOEFs done
+DEBUG: charge to be balanced: total 0.0019999978
+DEBUG: balanceCharges done
+DEBUG: Balanced TotalCharge 0.0000000000
+DEBUG: PBC = None
+DEBUG: getAtoms done
+DEBUG: getBonds done
+DEBUG: getAngles done
+DEBUG: getDihedrals done
+==> Using OpenBabel v.3.1.0
+
+==> Writing NEW PDB file
+
+==> Writing CNS/XPLOR files
+
+DEBUG: chiralGroups 0
+==> Writing GROMACS files
+
+==> Disambiguating lower and uppercase atomtypes in GMX top file, even if identical.
+
+DEBUG: writing GRO file
+DEBUG: Box size estimated
+DEBUG: writing POSRE file
+DEBUG: atomTypes 10
+DEBUG: GMX atomtypes done
+DEBUG: atoms 53
+DEBUG: GMX atoms done
+DEBUG: bonds 55
+DEBUG: GMX bonds done
+DEBUG: atomPairs 137
+DEBUG: GMX pairs done
+DEBUG: angles 99
+DEBUG: GMX angles done
+DEBUG: setProperDihedralsCoef done
+DEBUG: properDihedralsCoefRB 146
+DEBUG: properDihedralsAlphaGamma 0
+DEBUG: properDihedralsGmx45 162
+==> Writing GMX dihedrals for GMX 4.5 and higher.
+
+DEBUG: GMX special proper dihedrals done
+DEBUG: improperDihedrals 14
+DEBUG: GMX improper dihedrals done
+==> Writing CHARMM files
+
+DEBUG: /Users/hanandan/miniconda3/envs/mol-agent/bin/antechamber -dr no -i fentanyl_bcc_gaff2.mol2 -fi mol2 -o fentanyl_CHARMM -fo charmm -s 2 -at gaff2 -pf n -rn UNL
+DEBUG: ++++++++++start_quote+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+DEBUG: Info: The atom type is set to gaff2; the options available to the -at flag are
+ gaff, gaff2, amber, bcc, abcg2, and sybyl.
+
+Info: Ignoring Mol2 record type (@<TRIPOS>SUBSTRUCTURE).
+Info: Finished reading file (fentanyl_bcc_gaff2.mol2); atoms read (53), bonds read (55).
+Info: Determining atomic numbers from atomic symbols which are case sensitive.
+Running: /Users/hanandan/miniconda3/envs/mol-agent/bin/bondtype -j full -i ANTECHAMBER_BOND_TYPE.AC0 -o ANTECHAMBER_BOND_TYPE.AC -f ac
+
+Running: /Users/hanandan/miniconda3/envs/mol-agent/bin/atomtype -i ANTECHAMBER_AC.AC0 -o ANTECHAMBER_AC.AC -p gaff2
+
+Running: /Users/hanandan/miniconda3/envs/mol-agent/bin/atomtype -i ANTECHAMBER_PREP.AC0 -o ANTECHAMBER_PREP.AC -p gaff2
+
+Running: /Users/hanandan/miniconda3/envs/mol-agent/bin/charmmgen -i ANTECHAMBER_PREP.AC -f ac -o fentanyl_CHARMM -r UNL
+sh: /Users/hanandan/miniconda3/envs/mol-agent/bin/charmmgen: Bad CPU type in executable
+/Users/hanandan/miniconda3/envs/mol-agent/bin/wrapped_progs/antechamber: Fatal Error!
+Cannot properly run "/Users/hanandan/miniconda3/envs/mol-agent/bin/charmmgen -i ANTECHAMBER_PREP.AC -f ac -o fentanyl_CHARMM -r UNL".
+DEBUG: ++++++++++end_quote+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+==> Writing pickle file fentanyl.pkl
+==> Removing temporary files...
+Total time of execution: 27s
+DEBUG: No tmp folder left to be removed

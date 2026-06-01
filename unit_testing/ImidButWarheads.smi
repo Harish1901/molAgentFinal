@@ -1,0 +1,4 @@
+### SAMPLE SMILES FILE - IMIDAZOLE + BUTANE ###
+# Brackets with asterisk inside will indicate attachment position
+# Warheads/fragments are separated by "|" symbol; indicates start of new linker
+CCC([*])C|c1nc[nH]c1[*]

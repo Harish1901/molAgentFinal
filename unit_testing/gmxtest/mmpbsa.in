@@ -1,0 +1,6 @@
+&general
+  startframe=1, endframe=5, interval=1,
+/
+&pb
+  istrng=0.150,
+/
